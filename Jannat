@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jannat Singla Confectionery Store</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fff8f0;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #ff7a18, #ffb347);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: #ffb347;
+      padding: 10px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .hero {
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 1.1rem;
+    }
+    .section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card h3 {
+      margin-bottom: 10px;
+      color: #ff7a18;
+    }
+    .contact {
+      background: #ffe0c2;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #ff7a18;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Jannat Singla Confectionery Store</h1>
+    <p>Fresh • Sweet • Delicious</p>
+  </header>  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+  </nav>  <section class="hero" id="home">
+    <h1>Welcome to Jannat Singla Confectionery</h1>
+    <p>Your one-stop shop for cakes, chocolates, pastries, candies and more!</p>
+  </section>  <section class="section" id="products">
+    <h2>Our Products & Price List</h2>
+    <div class="products">
+      <div class="card">
+        <h3>Cakes</h3>
+        <p>Chocolate Cake – ₹500/kg</p>
+        <p>Vanilla Cake – ₹450/kg</p>
+        <p>Butterscotch Cake – ₹550/kg</p>
+        <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20order%20Cake" target="_blank">Order on WhatsApp</a>
+      </div>
+      <div class="card">
+        <h3>Pastries</h3>
+        <p>Chocolate Pastry – ₹60</p>
+        <p>Strawberry Pastry – ₹50</p>
+        <p>Pineapple Pastry – ₹50</p>
+        <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20order%20Pastries" target="_blank">Order on WhatsApp</a>
+      </div>
+      <div class="card">
+        <h3>Chocolates</h3>
+        <p>Assorted Chocolates – ₹400/box</p>
+        <p>Dark Chocolate – ₹80</p>
+        <p>Milk Chocolate – ₹70</p>
+        <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20order%20Chocolates" target="_blank">Order on WhatsApp</a>
+      </div>
+      <div class="card">
+        <h3>Biscuits & Snacks</h3>
+        <p>Cookies – ₹200/box</p>
+        <p>Rusk – ₹120/pack</p>
+        <p>Namkeen – ₹150/pack</p>
+        <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20order%20Snacks" target="_blank">Order on WhatsApp</a>
+      </div>
+    </div>
+  </section>  <section class="section" id="about">
+    <h2>About Us</h2>
+    <p>
+      Jannat Singla Confectionery Store is dedicated to serving high-quality,
+      fresh and delicious confectionery items. Customer satisfaction and
+      hygiene are our top priorities.
+    </p>
+  </section>  <section class="section" id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact">
+      <p><strong>Address:</strong> Your Shop Address Here</p>
+      <p><strong>Phone:</strong> +91-XXXXXXXXXX</p>
+      <p><strong>Email:</strong> jannatsingla@gmail.com</p>
+      <p><strong>Opening Hours:</strong> 9:00 AM – 9:00 PM</p>
+    </div>
+  </section>  <section class="section" id="order">
+    <h2>Online Order Form</h2>
+    <div class="card">
+      <form onsubmit="sendOrder(); return false;">
+        <label>Customer Name</label><br />
+        <input type="text" id="name" required style="width:100%;padding:8px" /><br /><br /><label>Mobile Number</label><br />
+    <input type="tel" id="phone" required style="width:100%;padding:8px" /><br /><br />
+
+    <label>Select Product</label><br />
+    <select id="product" style="width:100%;padding:8px" onchange="updatePrice()">
+      <option value="">-- Choose Item --</option>
+      <option value="Chocolate Cake" data-price="500">Chocolate Cake (₹500/kg)</option>
+      <option value="Vanilla Cake" data-price="450">Vanilla Cake (₹450/kg)</option>
+      <option value="Butterscotch Cake" data-price="550">Butterscotch Cake (₹550/kg)</option>
+      <option value="Chocolate Pastry" data-price="60">Chocolate Pastry (₹60)</option>
+      <option value="Cookies Box" data-price="200">Cookies Box (₹200)</option>
+    </select><br /><br />
+
+    <label>Quantity</label><br />
+    <input type="number" id="qty" value="1" min="1" style="width:100%;padding:8px" oninput="updatePrice()" /><br /><br />
+
+    <p><strong>Total Amount: ₹<span id="total">0</span></strong></p>
+
+    <label>Delivery Type</label><br />
+    <select id="delivery" style="width:100%;padding:8px">
+      <option>Pickup from Store</option>
+      <option>Home Delivery</option>
+    </select><br /><br />
+
+    <label>Address (for delivery)</label><br />
+    <textarea id="address" style="width:100%;padding:8px"></textarea><br /><br />
+
+    <button type="submit" style="padding:10px 20px;background:#ff7a18;color:white;border:none;border-radius:8px">
+      Place Order on WhatsApp
+    </button>
+  </form>
+</div>
+
+  </section>  <section class="section">
+    <h2>Payment Options</h2>
+    <div class="card">
+      <p>We accept payments via:</p>
+      <ul>
+        <li>UPI (Google Pay / PhonePe / Paytm)</li>
+        <li>Cash on Delivery</li>
+      </ul>
+      <p><strong>UPI ID:</strong> yourupi@bank</p>
+      <p>(You can add QR code image here)</p>
+    </div>
+  </section>  <section class="section">
+    <h2>Delivery Information</h2>
+    <div class="card">
+      <p>✔ Same-day delivery available</p>
+      <p>✔ Custom cakes require 24 hours advance order</p>
+      <p>✔ Delivery charges may apply based on distance</p>
+    </div>
+  </section>  <script>
+    function updatePrice() {
+      const product = document.getElementById('product');
+      const price = product.options[product.selectedIndex]?.dataset.price || 0;
+      const qty = document.getElementById('qty').value;
+      document.getElementById('total').innerText = price * qty;
+    }
+
+    function sendOrder() {
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const product = document.getElementById('product').value;
+      const qty = document.getElementById('qty').value;
+      const total = document.getElementById('total').innerText;
+      const delivery = document.getElementById('delivery').value;
+      const address = document.getElementById('address').value;
+
+      const msg = `Order Details:%0AName: ${name}%0APhone: ${phone}%0AProduct: ${product}%0AQuantity: ${qty}%0ATotal: ₹${total}%0ADelivery: ${delivery}%0AAddress: ${address}`;
+      window.open(`https://wa.me/91XXXXXXXXXX?text=${msg}`, '_blank');
+    }
+  </script>  <footer>
+    <p>© 2026 Jannat Singla Confectionery Store. All rights reserved.</p>
+  </footer>
+</body>
+</html>
